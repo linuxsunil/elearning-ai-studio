@@ -1,0 +1,123 @@
+{
+  "name": "elearning-ai-studio",
+  "displayName": "eLearning AI Studio",
+  "description": "AI-powered eLearning authoring — storyboards, xAPI, SCORM, theory picker, PR review",
+  "version": "1.0.0",
+  "publisher": "sunil-iyer",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Education"],
+  "activationEvents": ["onStartupFinished"],
+  "icon": "media/icon.png",
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "elearning-studio",
+          "title": "eLearning AI Studio",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "elearning-studio": [
+        {
+          "type": "webview",
+          "id": "elearning.panel",
+          "name": "Authoring Panel"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "elearning.generateStoryboard",
+        "title": "eLearning: Generate Storyboard"
+      },
+      {
+        "command": "elearning.validateXapi",
+        "title": "eLearning: Validate xAPI Statement"
+      },
+      {
+        "command": "elearning.checkScorm",
+        "title": "eLearning: Check SCORM Manifest"
+      },
+      {
+        "command": "elearning.reviewPR",
+        "title": "eLearning: Run PR Review"
+      },
+      {
+        "command": "elearning.pickTheory",
+        "title": "eLearning: Pick Learning Theory"
+      },
+      {
+        "command": "elearning.writeObjectives",
+        "title": "eLearning: Write Learning Objectives"
+      },
+      {
+        "command": "elearning.generateAssessment",
+        "title": "eLearning: Generate Assessment Items"
+      },
+      {
+        "command": "elearning.setApiKeys",
+        "title": "eLearning: Set API Keys"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "elearning.validateXapi",
+          "when": "resourceExtname == .json",
+          "group": "elearning"
+        },
+        {
+          "command": "elearning.checkScorm",
+          "when": "resourceFilename == imsmanifest.xml",
+          "group": "elearning"
+        },
+        {
+          "command": "elearning.generateStoryboard",
+          "when": "resourceExtname == .md",
+          "group": "elearning"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "eLearning AI Studio",
+      "properties": {
+        "elearning.provider": {
+          "type": "string",
+          "default": "anthropic",
+          "enum": ["anthropic", "gemini", "openai"],
+          "description": "AI provider to use for content generation"
+        },
+        "elearning.anthropicKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API key"
+        },
+        "elearning.geminiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google Gemini API key"
+        },
+        "elearning.openaiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key"
+        },
+        "elearning.defaultLanguage": {
+          "type": "string",
+          "default": "en-GB",
+          "enum": ["en-GB", "en-US"],
+          "description": "Default language for generated content"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.24.0"
+  }
+}
